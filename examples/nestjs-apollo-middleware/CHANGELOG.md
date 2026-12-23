@@ -1,5 +1,12 @@
 # @pothos-examples/nestjs-apollo-middleware
 
+## 1.0.23
+
+### Patch Changes
+
+- Updated dependencies [c245d31]
+  - @pothos/core@4.18.2
+
 ## 1.0.22
 
 ### Patch Changes

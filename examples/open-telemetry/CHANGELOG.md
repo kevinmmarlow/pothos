@@ -1,5 +1,14 @@
 # @pothos-examples/open-telemetry
 
+## 2.1.33
+
+### Patch Changes
+
+- Updated dependencies [c245d31]
+  - @pothos/core@4.18.2
+  - @pothos/plugin-tracing@1.1.4
+  - @pothos/tracing-opentelemetry@1.2.1
+
 ## 2.1.32
 
 ### Patch Changes

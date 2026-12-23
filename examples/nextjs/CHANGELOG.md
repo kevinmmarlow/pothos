@@ -1,5 +1,12 @@
 # @pothos-examples/nextjs
 
+## 3.1.32
+
+### Patch Changes
+
+- Updated dependencies [c245d31]
+  - @pothos/core@4.18.2
+
 ## 3.1.31
 
 ### Patch Changes

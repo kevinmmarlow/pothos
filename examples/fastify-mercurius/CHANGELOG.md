@@ -1,5 +1,12 @@
 # @pothos-examples/fastify-mercurius
 
+## 1.0.10
+
+### Patch Changes
+
+- Updated dependencies [c245d31]
+  - @pothos/core@4.18.2
+
 ## 1.0.9
 
 ### Patch Changes

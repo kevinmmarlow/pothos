@@ -1,5 +1,11 @@
 # Change Log
 
+## 4.18.2
+
+### Patch Changes
+
+- c245d31: Fix infinite recursion when merging schemas with `mergeSchemas` from `@graphql-tools/schema`, by making the `builder` property of refs non-enumerable
+
 ## 4.18.1
 
 ### Patch Changes
