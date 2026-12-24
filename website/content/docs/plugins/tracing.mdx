@@ -498,7 +498,24 @@ export const schema = builder.toSchema();
 
 Options are `includeArgs`, `includeSource`, `ignoreError`, and
 `onSpan(span, fieldOptions, parent, args, context, info)`. The boolean options default to `false`.
-Pass options at wrapper creation or as the third argument to `createSpan`.
+Pass options at wrapper creation or as the third argument to `createSpan`. A value passed to
+`createSpan` replaces the value of the same option from wrapper creation.
+
+`ignoreError` stops the wrapper from reporting resolver errors with `Sentry.captureException`. Set it
+to `true` to skip every error, or pass a function that returns `true` for the errors to skip. The
+function receives the thrown value, which is not always an `Error`:
+
+```typescript
+import { createSentryWrapper } from '@pothos/tracing-sentry';
+import { GraphQLError } from 'graphql';
+
+const createSpan = createSentryWrapper({
+  ignoreError: (error) => error instanceof GraphQLError,
+});
+```
+
+Sentry still marks the span of a failed resolver as an error, even when `ignoreError` skips the
+report.
 
 #### Operation spans
 

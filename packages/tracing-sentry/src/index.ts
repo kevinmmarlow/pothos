@@ -6,7 +6,7 @@ import { AttributeNames } from './enums.js';
 export * from './enums.js';
 
 interface SentryWrapperOptions<T> {
-  ignoreError?: boolean;
+  ignoreError?: boolean | ((error: unknown) => boolean);
   includeArgs?: boolean;
   includeSource?: boolean;
   onSpan?: (
@@ -60,7 +60,12 @@ export function createSentryWrapper<T = unknown>(options?: SentryWrapperOptions<
           return runFunction(
             () => resolver(source, args, ctx, info),
             (error) => {
-              if (error && !(tracingOptions?.ignoreError ?? options?.ignoreError)) {
+              const ignoreError = tracingOptions?.ignoreError ?? options?.ignoreError;
+
+              if (
+                error &&
+                !(typeof ignoreError === 'function' ? ignoreError(error) : ignoreError)
+              ) {
                 span.setStatus({
                   code: 2,
                   message: error instanceof Error ? error.message : 'Unknown error',
